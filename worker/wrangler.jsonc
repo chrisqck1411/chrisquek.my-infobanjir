@@ -4,6 +4,10 @@
   "name": "infobanjir-worker",
   "main": "src/index.ts",
   "compatibility_date": "2025-11-01",
+  // Persisted logs viewable in the Cloudflare dashboard.
+  "observability": {
+    "enabled": true
+  },
   // Poll aligned to the source's 15-minute reading cadence.
   "triggers": {
     "crons": ["*/15 * * * *"]
