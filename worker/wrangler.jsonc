@@ -5,7 +5,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2025-11-01",
   // Poll aligned to the source's 15-minute reading cadence.
-  "crons": ["*/15 * * * *"],
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
   "vars": {
     "SOURCE_BASE_URL": "https://publicinfobanjir.water.gov.my",
     "STATES": "KEL"
