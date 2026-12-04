@@ -49,18 +49,40 @@ You (agent) drive discovery. Do not write code before design is approved.
 4. **Build.** Only after steps 1–3 are approved. Fill the Project Profile
    below (remove all `TBD`), then start work on `staging`.
 
-## 3. PROJECT PROFILE — FILL AFTER DISCOVERY
+## 3. PROJECT PROFILE — APPROVED 2026-12-05
 
-- **Purpose:** TBD
-- **Stack:** TBD
-- **Package manager:** TBD
-- **Build command:** TBD
-- **Test command:** TBD
-- **Run command (dev):** TBD
-- **Deploy target:** TBD (default: Cloudflare Pages/Workers, see below)
-- **Public URL:** TBD (`<name>.chrisquek.my`)
-- **No-go zones (files/dirs the agent must never touch):** TBD
-- **Architecture notes:** TBD
+- **Purpose:** River water-level monitoring web portal + PWA for Malaysia,
+  with Telegram and in-app alerts when stations cross Warning/Danger
+  thresholds. Data scraped from publicinfobanjir.water.gov.my (no public API).
+- **Stack:** SvelteKit (SPA, adapter-static) · Cloudflare Worker (cron
+  ingestion + alert engine + web push) · Supabase (Postgres + Auth,
+  magic-link) · Resend SMTP · Leaflet + OSM tiles · uPlot · Vitest.
+- **Package manager:** pnpm
+- **Build command:** `pnpm build`
+- **Test command:** `pnpm test`
+- **Run command (dev):** `pnpm dev`
+- **Deploy target:** Cloudflare Pages (portal) + Cloudflare Workers
+  (ingestion/alerts); Supabase free tier for DB/auth.
+- **Public URL:** infobanjir.chrisquek.my
+- **No-go zones (files/dirs the agent must never touch):** `AGENTS.md`
+  (edits require explicit user approval); `.env*` / `.dev.vars` (secrets).
+- **Architecture notes:**
+  - Source: JPS Public Infobanjir AJAX endpoint
+    `/index.php/aras-air/data-paras-air/aras-air-data/?state=<CODE>&district=ALL&station=ALL`
+    — server-rendered HTML fragment; current level + 4 thresholds
+    (Normal/Alert/Warning/Danger) in one response; tolerant parsing required
+    (dirty HTML, missing station IDs, negative levels).
+  - Poll every 15 min, aligned to :00/:15/:30/:45, via Worker Cron Trigger.
+  - Alert logic: alert on entering Warning/Danger, re-alert on escalation,
+    resolve notice on return to Normal; silence while status persists.
+  - Phase 1: Kelantan only (KEL, 34 stations), BM only. Full 15-min history
+    retention (~60MB/year).
+  - Phase 2: remaining 12 peninsular states + EN language + history
+    downsampling (15-min detail for 7 days rolling, hourly after, full
+    resolution kept for non-Normal readings).
+  - Phase 3: Sabah, Sarawak, Labuan.
+  - Staleness guard: station "tiada data" if source timestamp > 60 min old;
+    scraper failure → retry x2 → healthcheck ping.
 
 ## 4. DEFAULT INFRASTRUCTURE
 
