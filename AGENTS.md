@@ -34,6 +34,13 @@ Applies to every task, every session.
 9. **Output style:** caveman style. Precise, complete technical details.
    No fluff, no filler, no apologies, no restating my question back to me.
    English only.
+10. **Verify before advising.** No instruction, command, or recommendation
+    is given without first confirming it is viable: the action works in
+    the target environment, required tools and versions actually exist
+    there, and version-specific facts are checked against current
+    reality (docs/release notes), not memory. If verification is
+    impossible, state the assumption explicitly and flag the risk
+    before advising.
 
 ## 2. SDLC WORKFLOW — HOW PROJECTS START
 
