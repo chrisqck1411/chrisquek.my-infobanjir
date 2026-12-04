@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ilmu/ilmu-glm-5.3#high",
+
+  // ILMU (Malaysia) — OpenAI-compatible endpoint. Key not stored here.
+  // Credential lives in the shared OpenCode server DB (integrationID=ilmu),
+  // or set ILMU_API_KEY on the server. Model: ilmu/ilmu-glm-5.3 (#low|#high|#max).
+  "providers": {
+    "ilmu": {
+      "name": "ILMU",
+      "env": ["ILMU_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.ilmu.ai/v1"
+      },
+      "models": {
+        "ilmu-glm-5.3": {
+          "name": "ILMU GLM 5.3",
+          "modelID": "ilmu-glm-5.3",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "high", "max"]
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "compatibility": {
+            "maxTokensField": "max_tokens"
+          },
+          "settings": {
+            "reasoningEffort": "high"
+          }
+        }
+      }
+    }
+  }
+}
