@@ -1,0 +1,18 @@
+{
+  "name": "@infobanjir/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@infobanjir/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

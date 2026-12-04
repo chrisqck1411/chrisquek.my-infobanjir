@@ -1,0 +1,12 @@
+{
+  "name": "infobanjir",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @infobanjir/portal dev",
+    "build": "pnpm -r build",
+    "test": "pnpm --filter @infobanjir/shared test",
+    "worker:dev": "pnpm --filter @infobanjir/worker dev",
+    "worker:deploy": "pnpm --filter @infobanjir/worker deploy"
+  }
+}
