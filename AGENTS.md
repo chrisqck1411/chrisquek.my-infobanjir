@@ -41,6 +41,10 @@ Applies to every task, every session.
     reality (docs/release notes), not memory. If verification is
     impossible, state the assumption explicitly and flag the risk
     before advising.
+11. **Sequential commands = separate steps.** When commands must run one
+    after another, present them as numbered steps, one command per step
+    in execution order — never as one combined block. The user runs
+    them one at a time.
 
 ## 2. SDLC WORKFLOW — HOW PROJECTS START
 
