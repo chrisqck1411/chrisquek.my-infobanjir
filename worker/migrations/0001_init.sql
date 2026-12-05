@@ -92,7 +92,13 @@ create policy "public read alert_events" on alert_events
 grant select on readings to anon, authenticated;
 grant select on alert_events to anon, authenticated;
 
--- User-owned rows: owner-only access.
+-- User-owned rows: owner-only access (RLS + policies), with table
+-- privileges granted to the authenticated role. Policies filter rows;
+-- grants permit access — both are required.
+grant select, insert, update, delete on subscriptions to authenticated;
+grant select, insert, update, delete on telegram_links to authenticated;
+grant select, insert, update, delete on notification_log to authenticated;
+
 alter table telegram_links enable row level security;
 alter table subscriptions enable row level security;
 alter table notification_log enable row level security;

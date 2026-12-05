@@ -137,9 +137,11 @@
       <h3>Stesen dilanggan</h3>
       {#if subs.length === 0}
         <p class="note">
-          Belum ada stesen. Buka mana-mana stesen dan tekan
-          "🔔 Langgan amaran".
+          Belum ada stesen dilanggan. Tekan butang di bawah, pilih stesen
+          (cth. Sungai Golok di Rantau Panjang), kemudian tekan
+          <b>🔔 Langgan amaran Telegram</b> pada halaman stesen tersebut.
         </p>
+        <a class="btn" href="/">Cari stesen untuk dilanggan &rarr;</a>
       {:else}
         <ul class="sublist">
           {#each subs as sub (sub.station_key)}

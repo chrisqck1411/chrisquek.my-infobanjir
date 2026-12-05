@@ -69,9 +69,9 @@ async function restAuth(
   });
 }
 
-function check(res: Response, what: string): void {
+async function check(res: Response, what: string): Promise<void> {
   if (!res.ok) {
-    throw new Error(`${what} HTTP ${res.status}`);
+    throw new Error(`${what} HTTP ${res.status}: ${await res.text()}`);
   }
 }
 
@@ -86,7 +86,7 @@ export async function isSubscribed(
     token,
     `subscriptions?user_id=eq.${userId}&station_key=eq.${encodeURIComponent(stationKey)}&channel=eq.telegram&select=station_key`,
   );
-  check(res, "subscriptions GET");
+  await check(res, "subscriptions GET");
   const rows = (await res.json()) as unknown[];
   return rows.length > 0;
 }
@@ -99,7 +99,7 @@ export async function subscribe(
   const res = await restAuth("POST", token, "subscriptions", [
     { user_id: userId, station_key: stationKey, channel: "telegram" },
   ]);
-  check(res, "subscribe");
+  await check(res, "subscribe");
 }
 
 export async function unsubscribe(
@@ -112,7 +112,7 @@ export async function unsubscribe(
     token,
     `subscriptions?user_id=eq.${userId}&station_key=eq.${encodeURIComponent(stationKey)}&channel=eq.telegram`,
   );
-  check(res, "unsubscribe");
+  await check(res, "unsubscribe");
 }
 
 export interface SubscriptionView {
@@ -129,7 +129,7 @@ export async function listSubscriptions(
     token,
     "subscriptions?channel=eq.telegram&select=station_key,stations(name,district)&order=station_key",
   );
-  check(res, "subscriptions GET");
+  await check(res, "subscriptions GET");
   return res.json();
 }
 
@@ -142,7 +142,7 @@ export async function createTelegramLinkToken(
   const res = await restAuth("POST", token, "telegram_link_tokens", [
     { token: linkToken, user_id: userId },
   ]);
-  check(res, "telegram link token");
+  await check(res, "telegram link token");
   return linkToken;
 }
 
@@ -156,7 +156,7 @@ export async function getTelegramLink(
     token,
     `telegram_links?user_id=eq.${userId}&select=chat_id`,
   );
-  check(res, "telegram_links GET");
+  await check(res, "telegram_links GET");
   const rows = (await res.json()) as { chat_id: number }[];
   return rows[0] ?? null;
 }
