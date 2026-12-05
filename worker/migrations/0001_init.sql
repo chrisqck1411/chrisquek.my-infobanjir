@@ -77,6 +77,21 @@ grant select on stations to anon, authenticated;
 grant select on readings to anon, authenticated;
 grant select on alert_events to anon, authenticated;
 
+-- RLS + explicit public-read policies: anon sees rows, service role
+-- bypasses RLS, no other role reads anything.
+alter table stations enable row level security;
+alter table readings enable row level security;
+alter table alert_events enable row level security;
+
+create policy "public read stations" on stations
+  for select to anon, authenticated using (true);
+create policy "public read readings" on readings
+  for select to anon, authenticated using (true);
+create policy "public read alert_events" on alert_events
+  for select to anon, authenticated using (true);
+grant select on readings to anon, authenticated;
+grant select on alert_events to anon, authenticated;
+
 -- User-owned rows: owner-only access.
 alter table telegram_links enable row level security;
 alter table subscriptions enable row level security;
