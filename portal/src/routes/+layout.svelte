@@ -1,6 +1,9 @@
 <script lang="ts">
   import "@fontsource-variable/inter/wght.css";
+  import "@fontsource-variable/space-grotesk/wght.css";
   import "../app.css";
+  import Moon from "@lucide/svelte/icons/moon";
+  import Sun from "@lucide/svelte/icons/sun";
   import { onMount } from "svelte";
   import { getTheme, initTheme, toggleTheme } from "$lib/theme.svelte";
   import { getSession, initAuth } from "$lib/auth.svelte";
@@ -12,21 +15,23 @@
     initAuth();
   });
 
-  const icon = $derived(getTheme() === "dark" ? "☀️" : "🌙");
-  const title = $derived(
-    getTheme() === "dark" ? "Tukar ke tema cerah" : "Tukar ke tema gelap",
-  );
+  const dark = $derived(getTheme() === "dark");
+  const title = $derived(dark ? "Tukar ke tema cerah" : "Tukar ke tema gelap");
   const loggedIn = $derived(getSession() !== null);
 </script>
 
 <header class="site">
   <div class="wrap brand">
-    <a class="logo-link" href="/">
-      <div class="logo">🌊</div>
+    <a class="logo-link" href="/" aria-label="Infobanjir — laman utama">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect class="mark" width="40" height="40" rx="10" />
+        <path class="w1" d="M8 17c4-4 8-4 12 0s8 4 12 0" fill="none" stroke-width="2.5" stroke-linecap="round" />
+        <path class="w2" d="M8 25c4-4 8-4 12 0s8 4 12 0" fill="none" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
     </a>
     <div>
-      <h1>Infobanjir Kelantan</h1>
-      <div class="sub">Pemantauan aras air sungai · JPS Malaysia</div>
+      <h1>Infobanjir</h1>
+      <div class="sub">Aras air sungai · Kelantan</div>
     </div>
     <div class="live"><span class="pulse"></span> Langsung · 15 minit</div>
     <nav class="header-nav">
@@ -36,7 +41,7 @@
         <a class="nav-link" href="/login">Log masuk</a>
       {/if}
       <button class="theme-toggle" onclick={toggleTheme} title={title} aria-label={title}>
-        {icon}
+        {#if dark}<Sun size={20} />{:else}<Moon size={20} />{/if}
       </button>
     </nav>
   </div>
