@@ -1,6 +1,7 @@
 <script lang="ts">
   import uPlot from "uplot";
   import "uplot/dist/uPlot.min.css";
+  import { getTheme } from "$lib/theme.svelte";
 
   let {
     timestamps,
@@ -12,6 +13,8 @@
 
   $effect(() => {
     if (!container || timestamps.length === 0) return;
+    // Theme read makes this effect re-run when the toggle flips.
+    const dark = getTheme() === "dark";
 
     const opts: uPlot.Options = {
       width: container.clientWidth,
@@ -21,15 +24,26 @@
         {},
         {
           label: "Aras air (m)",
-          stroke: "#0c6fa4",
+          stroke: dark ? "#22b8cf" : "#0e3a5d",
           width: 2,
-          points: { size: 4 },
+          points: {
+            size: 4,
+            stroke: dark ? "#22b8cf" : "#0e3a5d",
+            fill: dark ? "#13273a" : "#ffffff",
+          },
         },
       ],
       axes: [
-        {},
+        {
+          grid: { stroke: dark ? "#1d3a57" : "#e4e9ee", width: 1 },
+          ticks: { stroke: dark ? "#1d3a57" : "#e4e9ee", width: 1 },
+          stroke: dark ? "#7e93a6" : "#5c6b76",
+        },
         {
           size: 55,
+          grid: { stroke: dark ? "#1d3a57" : "#e4e9ee", width: 1 },
+          ticks: { stroke: dark ? "#1d3a57" : "#e4e9ee", width: 1 },
+          stroke: dark ? "#7e93a6" : "#5c6b76",
           values: (u, vals) => vals.map((v) => v.toFixed(1)),
         },
       ],
@@ -48,7 +62,7 @@
 </script>
 
 {#if timestamps.length === 0}
-  <p>Tiada data graf.</p>
+  <p style="color: var(--dim);">Tiada data graf.</p>
 {:else}
   <div bind:this={container}></div>
 {/if}

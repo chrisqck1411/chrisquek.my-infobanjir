@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeStatus } from "../src/status.js";
+import { computeStatus, levelPercent } from "../src/status.js";
 import type { Thresholds } from "../src/types.js";
 
 const t = (alert: number, warning: number, danger: number): Thresholds => ({
@@ -48,5 +48,24 @@ describe("computeStatus", () => {
     // Level above the "Normal" reference but below alert is still normal.
     const th: Thresholds = { normal: 5, alert: 7, warning: 8, danger: 9 };
     expect(computeStatus(6.5, th)).toBe("normal");
+  });
+});
+
+describe("levelPercent", () => {
+  it("scales the level against the danger threshold", () => {
+    expect(levelPercent(4.5, 9)).toBe(50);
+    expect(levelPercent(9, 9)).toBe(100);
+    expect(levelPercent(18, 9)).toBe(100);
+  });
+
+  it("clamps to a visible minimum", () => {
+    expect(levelPercent(0, 9)).toBe(2);
+    expect(levelPercent(-1, 9)).toBe(2);
+  });
+
+  it("returns null when inputs are missing or danger is zero", () => {
+    expect(levelPercent(null, 9)).toBeNull();
+    expect(levelPercent(5, null)).toBeNull();
+    expect(levelPercent(5, 0)).toBeNull();
   });
 });

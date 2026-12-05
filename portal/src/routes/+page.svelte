@@ -1,6 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { formatMyt, statusLabelBm, type StationRow, type StationStatus } from "$shared";
+  import {
+    formatMyt,
+    levelPercent,
+    statusLabelBm,
+    type StationRow,
+    type StationStatus,
+  } from "$shared";
   import { fetchStations } from "$lib/supabase";
   import { STATUS_ORDER, statusBadgeClass } from "$lib/status";
 
@@ -59,43 +65,42 @@
   const lastUpdated = $derived(
     stations.reduce<string | null>(
       (acc, s) =>
-        s.last_source_ts && (!acc || s.last_source_ts > acc) ? s.last_source_ts : acc,
+        s.last_source_ts && (!acc || s.last_source_ts > acc)
+          ? s.last_source_ts
+          : acc,
       null,
     ),
   );
 </script>
 
-<div class="site-header">
-  <div class="container">
-    <h1>Infobanjir Kelantan</h1>
-    <p>
-      Pemantauan aras air sungai · Kemas kini sumber:
-      {lastUpdated ? formatMyt(new Date(lastUpdated)) : "—"}
-    </p>
-  </div>
-</div>
-
-<main class="container">
+<main class="wrap">
   {#if error}
     <p class="error">{error}</p>
   {:else if loading}
-    <p>Memuatkan data stesen…</p>
+    <p style="margin-top: 2rem; color: var(--dim);">Memuatkan data stesen…</p>
   {:else}
-    <div>
+    <div class="summary">
       {#each (["danger", "warning", "alert", "no_data", "normal"] as const) as st}
         {#if counts[st] > 0}
           <button
             class="chip"
+            class:active={statusFilter === st}
             onclick={() => (statusFilter = statusFilter === st ? "all" : st)}
           >
             <span class="dot dot-{st}"></span>
-            {statusLabelBm[st]}: {counts[st]}
+            {statusLabelBm[st]} <span>{counts[st]}</span>
           </button>
         {/if}
       {/each}
     </div>
 
     <div class="controls">
+      <input
+        type="search"
+        placeholder="Cari stesen atau sungai…"
+        bind:value={search}
+        aria-label="Cari stesen"
+      />
       <select bind:value={districtFilter} aria-label="Daerah">
         <option value="all">Semua daerah</option>
         {#each districts as d}
@@ -108,27 +113,33 @@
           <option value={b}>{b}</option>
         {/each}
       </select>
-      <input
-        type="search"
-        placeholder="Cari stesen / sungai…"
-        bind:value={search}
-        aria-label="Cari"
-      />
     </div>
 
-    <p>{filtered.length} stesen</p>
+    <p class="count">
+      {filtered.length} stesen · kemas kini sumber:
+      {lastUpdated ? formatMyt(new Date(lastUpdated)) : "—"}
+    </p>
 
-    <div class="station-list">
+    <div class="grid">
       {#each filtered as s (s.key)}
-        <a class="station-card" href="/station/{encodeURIComponent(s.key)}">
-          <div class="meta">
-            <span class="name">{s.name}</span>
-            <span class="sub">{s.district} · {s.sub_basin}</span>
+        {@const pct = levelPercent(s.last_level, s.threshold_danger)}
+        <a class="card" class:hot={s.status === "danger"} href="/station/{encodeURIComponent(s.key)}">
+          <div>
+            <div class="name">{s.name}</div>
+            <div class="sub">{s.district} · {s.sub_basin}</div>
+            {#if pct !== null}
+              <div class="meter">
+                <i
+                  class={s.status === "danger" ? "danger" : s.status === "warning" ? "warn" : ""}
+                  style="width:{pct}%"
+                ></i>
+              </div>
+            {/if}
           </div>
           <div class="side">
             <span class={statusBadgeClass[s.status]}>{statusLabelBm[s.status]}</span>
-            <div class="level">
-              {s.last_level === null ? "—" : `${s.last_level.toFixed(2)} m`}
+            <div class="lv">
+              {s.last_level === null ? "—" : s.last_level.toFixed(2)}<small> m</small>
             </div>
             <div class="time">
               {s.last_source_ts ? formatMyt(new Date(s.last_source_ts)) : "—"}
@@ -142,6 +153,6 @@
   <p class="source-note">
     Sumber data: JPS Malaysia —
     <a href="https://publicinfobanjir.water.gov.my" target="_blank" rel="noreferrer">
-      Public Infobanjir</a>. Petunjuk aras: Normal, Waspada, Amaran, Bahaya.
+      Public Infobanjir</a>. Aras dalam meter. Petunjuk: Normal, Waspada, Amaran, Bahaya.
   </p>
 </main>

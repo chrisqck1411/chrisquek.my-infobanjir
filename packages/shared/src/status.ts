@@ -31,3 +31,16 @@ export function computeStatus(
   if (level >= thresholds.alert) return "alert";
   return "normal";
 }
+
+/**
+ * Fill percentage (2-100) of a station's level meter, scaled against its
+ * danger threshold. Returns null when no meter can be drawn.
+ */
+export function levelPercent(
+  level: number | null,
+  danger: number | null,
+): number | null {
+  if (level === null || danger === null || danger === 0) return null;
+  const pct = (level / danger) * 100;
+  return Math.min(100, Math.max(2, pct));
+}
