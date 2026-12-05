@@ -154,29 +154,45 @@ export interface TelegramTarget {
 }
 
 /**
- * Telegram chat IDs subscribed to a station (channel 'telegram'),
- * via the FK join subscriptions.user_id -> telegram_links.user_id.
+ * Telegram chat IDs subscribed to a station (channel 'telegram').
+ *
+ * Two queries: subscriptions and telegram_links both reference auth.users
+ * with no FK between them, so PostgREST cannot embed one in the other.
  */
 export async function telegramTargetsForStation(
   cfg: DbConfig,
   stationKey: string,
 ): Promise<TelegramTarget[]> {
-  const res = await fetch(
+  const subRes = await fetch(
     `${cfg.url}/rest/v1/subscriptions` +
-      `?select=telegram_links!inner(user_id,chat_id)` +
+      `?select=user_id` +
       `&station_key=eq.${encodeURIComponent(stationKey)}` +
       `&channel=eq.telegram`,
     { headers: apiHeaders(cfg, " ") },
   );
-  if (!res.ok) {
-    throw new Error(`supabase subscriptions GET HTTP ${res.status}`);
+  if (!subRes.ok) {
+    throw new Error(
+      `supabase subscriptions GET HTTP ${subRes.status}: ${await subRes.text()}`,
+    );
   }
-  const rows = (await res.json()) as {
-    telegram_links: { user_id: string; chat_id: number }[];
-  }[];
-  return rows.flatMap((r) =>
-    r.telegram_links.map((l) => ({ userId: l.user_id, chatId: l.chat_id })),
+  const subs = (await subRes.json()) as { user_id: string }[];
+  if (subs.length === 0) return [];
+
+  const ids = subs.map((s) => s.user_id).join(",");
+  const linkRes = await fetch(
+    `${cfg.url}/rest/v1/telegram_links?select=user_id,chat_id&user_id=in.(${ids})`,
+    { headers: apiHeaders(cfg, " ") },
   );
+  if (!linkRes.ok) {
+    throw new Error(
+      `supabase telegram_links GET HTTP ${linkRes.status}: ${await linkRes.text()}`,
+    );
+  }
+  const links = (await linkRes.json()) as {
+    user_id: string;
+    chat_id: number;
+  }[];
+  return links.map((l) => ({ userId: l.user_id, chatId: l.chat_id }));
 }
 
 export interface NotificationLogRow {
