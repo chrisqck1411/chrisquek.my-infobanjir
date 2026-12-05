@@ -55,6 +55,15 @@ describe("chartScale", () => {
     expect(s.ticks).toEqual([8, 8.5, 9]);
   });
 
+  it("never zooms in below half a metre, so a steady level looks steady", () => {
+    const s = chartScale([14.02, 14.02, 14.02], { alert: 17, warning: 17.4, danger: 17.7 })!;
+    expect(s.max - s.min).toBeGreaterThanOrEqual(0.5 - 1e-9);
+    expect(s.min).toBeLessThan(14.02);
+    expect(s.max).toBeGreaterThan(14.02);
+    const labels = s.ticks.map((v) => v.toFixed(s.decimals));
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+
   it("copes with perfectly flat data", () => {
     const s = chartScale([5, 5, 5], { alert: null, warning: null, danger: null })!;
     expect(s.max).toBeGreaterThan(s.min);

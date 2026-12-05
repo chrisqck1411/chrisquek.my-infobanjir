@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state";
   import {
+    chartScale,
     formatMyt,
     levelChange,
     statusLabelBm,
@@ -85,6 +86,7 @@
     danger: station?.threshold_danger ?? null,
   });
 
+  const hasZones = $derived((chartScale(chartLevels, thresholds)?.lines.length ?? 0) > 0);
   const change = $derived(levelChange(chartTimestamps, chartLevels));
   // The window is up to 24 h; shorter right after a station starts reporting.
   const windowHours = $derived(change ? (change.hours >= 23 ? 24 : change.hours) : 24);
@@ -150,12 +152,12 @@
         </div>
 
         <div class="ladder">
-          <h2>Paras amaran</h2>
+          <h2>Paras amaran (m)</h2>
           {#each ladder as r (r.status)}
             <div class="ladder-row st-{r.status}">
               <StatusMark status={r.status} />
               <span class="name">{r.label}</span>
-              <span class="val">{r.value === null ? "—" : `${r.value} m`}</span>
+              <span class="val">{r.value ?? "—"}</span>
               {#if station.status === r.status}<span class="now">Kini</span>{/if}
             </div>
           {/each}
@@ -198,7 +200,11 @@
       <section class="detail-card chart-card">
         <div class="section-head">
           <h2>Aras air · {windowHours} jam lepas</h2>
-          <span class="hint">Kawasan berwarna = paras amaran JPS</span>
+          <span class="hint">
+            {hasZones
+              ? "Kawasan berwarna = paras amaran JPS"
+              : "Paras amaran JPS masih jauh dari julat graf ini"}
+          </span>
         </div>
         <LevelChart timestamps={chartTimestamps} levels={chartLevels} {thresholds} />
       </section>

@@ -710,6 +710,7 @@ header.site {
 
 .ladder-row .name {
   flex: 1;
+  white-space: nowrap;
 }
 
 .ladder-row .val {

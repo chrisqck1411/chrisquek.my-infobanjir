@@ -15,6 +15,9 @@ export interface ChartScale {
 
 const NICE_STEPS = [1, 2, 5];
 
+/** Narrowest y range shown, so sensor noise on a steady level reads as flat. */
+const MIN_RANGE = 0.5;
+
 /** Smallest "round" step (1, 2, 5 × 10^n) that is at least `raw`. */
 function niceStep(raw: number): number {
   const exp = Math.floor(Math.log10(raw));
@@ -37,7 +40,7 @@ function decimalsFor(step: number): number {
  * Y scale for the level chart. The range always covers the data and any
  * threshold within three data-spans of it, so the distance to the next
  * warning level stays visible without flattening the line when the
- * thresholds are far away. Ticks sit on a round step and carry as many
+ * thresholds are far away, and is never narrower than half a metre. Ticks sit on a round step and carry as many
  * decimals as that step needs, so labels never repeat.
  */
 export function chartScale(
@@ -62,9 +65,14 @@ export function chartScale(
 
   const lo = Math.min(dMin, ...lines.map((l) => l.value));
   const hi = Math.max(dMax, ...lines.map((l) => l.value));
-  const pad = (hi - lo || 0.2) * 0.1;
-  const min = lo - pad;
-  const max = hi + pad;
+  const pad = (hi - lo) * 0.1;
+  let min = lo - pad;
+  let max = hi + pad;
+  if (max - min < MIN_RANGE) {
+    const mid = (min + max) / 2;
+    min = mid - MIN_RANGE / 2;
+    max = mid + MIN_RANGE / 2;
+  }
 
   const step = niceStep((max - min) / targetTicks);
   const decimals = decimalsFor(step);
