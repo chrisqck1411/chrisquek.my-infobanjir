@@ -8,6 +8,27 @@
       name="description"
       content="Pemantauan aras air sungai Kelantan dengan amaran banjir. Sumber data: JPS Malaysia Public Infobanjir."
     />
+    <!-- Link previews (WhatsApp, Facebook, Telegram, X). Crawlers do not run JS,
+         so these must live in the static HTML. No og:url on purpose: every
+         route serves this same file, and a fixed og:url would make every
+         station link canonicalise to the home page. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Infobanjir" />
+    <meta property="og:locale" content="ms_MY" />
+    <meta property="og:title" content="Infobanjir — Aras Air Sungai Kelantan" />
+    <meta
+      property="og:description"
+      content="Pemantauan aras air sungai Kelantan dengan amaran banjir. Sumber data: JPS Malaysia Public Infobanjir."
+    />
+    <meta property="og:image" content="https://infobanjir.chrisquek.my/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Infobanjir: aras air sungai Kelantan, terus dari JPS. Pantau 35 stesen dan terima amaran melalui Telegram."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     %sveltekit.head%
     <script>
       // Set theme before hydration to avoid a flash of the wrong theme.
