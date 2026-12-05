@@ -209,3 +209,66 @@ export async function insertNotificationLog(
   if (rows.length === 0) return;
   await post(cfg, "notification_log", rows, "return=minimal");
 }
+
+/** Link tokens expire 24 hours after creation. */
+export const LINK_TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
+
+async function restDelete(cfg: DbConfig, path: string): Promise<void> {
+  const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+    method: "DELETE",
+    headers: apiHeaders(cfg, "return=minimal"),
+  });
+  if (!res.ok) {
+    throw new Error(
+      `supabase ${path} DELETE HTTP ${res.status}: ${await res.text()}`,
+    );
+  }
+}
+
+/**
+ * Consume a Telegram link token: look it up, check expiry, upsert the
+ * chat link, delete the token. Returns the user_id, or null when the
+ * token is unknown or expired.
+ */
+export async function consumeLinkToken(
+  cfg: DbConfig,
+  token: string,
+  chatId: number,
+  now: number,
+): Promise<string | null> {
+  const lookup = await fetch(
+    `${cfg.url}/rest/v1/telegram_link_tokens` +
+      `?token=eq.${encodeURIComponent(token)}&select=user_id,created_at`,
+    { headers: apiHeaders(cfg, " ") },
+  );
+  if (!lookup.ok) {
+    throw new Error(
+      `supabase telegram_link_tokens GET HTTP ${lookup.status}: ${await lookup.text()}`,
+    );
+  }
+  const rows = (await lookup.json()) as {
+    user_id: string;
+    created_at: string;
+  }[];
+  const row = rows[0];
+  if (!row) return null;
+  if (now - Date.parse(row.created_at) > LINK_TOKEN_TTL_MS) {
+    await restDelete(
+      cfg,
+      `telegram_link_tokens?token=eq.${encodeURIComponent(token)}`,
+    );
+    return null;
+  }
+
+  await post(
+    cfg,
+    "telegram_links?on_conflict=user_id",
+    [{ user_id: row.user_id, chat_id: chatId }],
+    "resolution=merge-duplicates,return=minimal",
+  );
+  await restDelete(
+    cfg,
+    `telegram_link_tokens?token=eq.${encodeURIComponent(token)}`,
+  );
+  return row.user_id;
+}

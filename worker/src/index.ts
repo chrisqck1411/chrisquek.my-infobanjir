@@ -17,8 +17,8 @@ import {
   computeTransitions,
   effectiveStatus,
   shouldNotifyTelegram,
-  type Transition,
 } from "./transitions.js";
+import { handleTelegramWebhook } from "./webhook.js";
 
 export interface IngestResult {
   state: string;
@@ -98,10 +98,10 @@ export async function runStateCycle(
   };
 }
 
-/**
- * Cron entry point — every 15 minutes.
- */
 export default {
+  /**
+   * Cron entry point — every 15 minutes.
+   */
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(
       (async () => {
@@ -116,9 +116,7 @@ export default {
             console.log(JSON.stringify(result));
           } catch (e) {
             ok = false;
-            console.error(
-              JSON.stringify({ state, error: String(e) }),
-            );
+            console.error(JSON.stringify({ state, error: String(e) }));
           }
         }
         if (env.HEALTHCHECK_URL) {
@@ -129,8 +127,35 @@ export default {
     );
   },
 
-  /** Health probe for ops. */
-  async fetch(): Promise<Response> {
+  /** Telegram webhook + health probe for ops. */
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(req.url);
+
+    if (url.pathname === "/telegram-webhook") {
+      if (req.method !== "POST") {
+        return new Response("method not allowed", { status: 405 });
+      }
+      const secret = req.headers.get("x-telegram-bot-api-secret-token");
+      if (
+        !env.TELEGRAM_WEBHOOK_SECRET ||
+        secret !== env.TELEGRAM_WEBHOOK_SECRET
+      ) {
+        return new Response("forbidden", { status: 403 });
+      }
+      let update: unknown;
+      try {
+        update = await req.json();
+      } catch {
+        return new Response("bad request", { status: 400 });
+      }
+      ctx.waitUntil(
+        handleTelegramWebhook(env, update as never).catch((e) =>
+          console.error("webhook failed", String(e)),
+        ),
+      );
+      return new Response("ok");
+    }
+
     return new Response("infobanjir worker ok");
   },
 };

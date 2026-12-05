@@ -6,7 +6,8 @@
     type ReadingRow,
     type StationRow,
   } from "$shared";
-  import { fetchReadings, fetchStation } from "$lib/supabase";
+  import { fetchReadings, fetchStation, isSubscribed, subscribe, unsubscribe } from "$lib/supabase";
+  import { getSession } from "$lib/auth.svelte";
   import { statusBadgeClass } from "$lib/status";
   import LevelChart from "$lib/components/LevelChart.svelte";
 
@@ -14,6 +15,8 @@
   let readings: ReadingRow[] = $state([]);
   let error: string | null = $state(null);
   let loading = $state(true);
+  let subscribed = $state(false);
+  let subBusy = $state(false);
 
   $effect(() => {
     const key = page.params.key;
@@ -36,6 +39,37 @@
       }
     })();
   });
+
+  const session = $derived(getSession());
+
+  $effect(() => {
+    const s = session;
+    const key = station?.key;
+    subscribed = false;
+    if (!s || !key) return;
+    void isSubscribed(s.access_token, s.user.id, key).then((b) => {
+      subscribed = b;
+    });
+  });
+
+  async function toggleSubscribe(): Promise<void> {
+    const s = getSession();
+    if (!s || !station) return;
+    subBusy = true;
+    try {
+      if (subscribed) {
+        await unsubscribe(s.access_token, s.user.id, station.key);
+        subscribed = false;
+      } else {
+        await subscribe(s.access_token, s.user.id, station.key);
+        subscribed = true;
+      }
+    } catch (e) {
+      error = String(e);
+    } finally {
+      subBusy = false;
+    }
+  }
 
   const chartTimestamps = $derived(readings.map((r) => Date.parse(r.ts) / 1000));
   const chartLevels = $derived(readings.map((r) => r.level));
@@ -75,9 +109,13 @@
           <div>Bahaya<b>{station.threshold_danger ?? "—"}</b></div>
         </div>
         <div class="btn-row">
-          <button class="btn" disabled title="Akaun &amp; langganan datang dalam fasa 3b">
-            🔔 Langgan amaran
-          </button>
+          {#if session}
+            <button class="btn" onclick={toggleSubscribe} disabled={subBusy}>
+              {subscribed ? "✅ Dilanggan — buang" : "🔔 Langgan amaran Telegram"}
+            </button>
+          {:else}
+            <a class="btn" href="/login">🔔 Log masuk untuk melanggan</a>
+          {/if}
           {#if jpsGraphUrl}
             <a class="btn ghost" href={jpsGraphUrl} target="_blank" rel="noreferrer">
               Graf JPS

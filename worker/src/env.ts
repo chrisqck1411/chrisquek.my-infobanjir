@@ -8,6 +8,8 @@ export interface Env {
   SUPABASE_SERVICE_KEY?: string;
   /** Telegram bot token from @BotFather — secret. */
   TELEGRAM_BOT_TOKEN?: string;
+  /** Shared secret set on the Telegram webhook; validates updates. */
+  TELEGRAM_WEBHOOK_SECRET?: string;
   /** healthchecks.io ping URL — ping on success, /fail on failure. */
   HEALTHCHECK_URL?: string;
 }

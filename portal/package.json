@@ -17,6 +17,7 @@
     "vite": "^6.3.0"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
     "uplot": "^1.6.31"
   }
 }
