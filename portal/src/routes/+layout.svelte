@@ -1,4 +1,5 @@
 <script lang="ts">
+  import "@fontsource-variable/inter/wght.css";
   import "../app.css";
   import { onMount } from "svelte";
   import { getTheme, initTheme, toggleTheme } from "$lib/theme.svelte";
