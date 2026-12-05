@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeStatus, levelPercent } from "../src/status.js";
+import { computeStatus, gaugePercent } from "../src/status.js";
 import type { Thresholds } from "../src/types.js";
 
 const t = (alert: number, warning: number, danger: number): Thresholds => ({
@@ -51,21 +51,50 @@ describe("computeStatus", () => {
   });
 });
 
-describe("levelPercent", () => {
-  it("scales the level against the danger threshold", () => {
-    expect(levelPercent(4.5, 9)).toBe(50);
-    expect(levelPercent(9, 9)).toBe(100);
-    expect(levelPercent(18, 9)).toBe(100);
+describe("gaugePercent", () => {
+  const th = { alert: 5, warning: 6, danger: 7 };
+
+  it("scales the normal zone from zero to the Waspada threshold", () => {
+    expect(gaugePercent(2.5, th)).toBe(35);
+    expect(gaugePercent(0, th)).toBe(2);
+    expect(gaugePercent(-1, th)).toBe(2);
   });
 
-  it("clamps to a visible minimum", () => {
-    expect(levelPercent(0, 9)).toBe(2);
-    expect(levelPercent(-1, 9)).toBe(2);
+  it("places each threshold at the start of its zone", () => {
+    expect(gaugePercent(5, th)).toBe(70);
+    expect(gaugePercent(6, th)).toBe(80);
+    expect(gaugePercent(7, th)).toBe(90);
   });
 
-  it("returns null when inputs are missing or danger is zero", () => {
-    expect(levelPercent(null, 9)).toBeNull();
-    expect(levelPercent(5, null)).toBeNull();
-    expect(levelPercent(5, 0)).toBeNull();
+  it("interpolates inside the Waspada and Amaran zones", () => {
+    expect(gaugePercent(5.5, th)).toBe(75);
+    expect(gaugePercent(6.5, th)).toBe(85);
+  });
+
+  it("saturates at 100 one span above the danger threshold", () => {
+    expect(gaugePercent(7.5, th)).toBe(95);
+    expect(gaugePercent(8, th)).toBe(100);
+    expect(gaugePercent(20, th)).toBe(100);
+  });
+
+  it("keeps the marker in the zone that matches computeStatus", () => {
+    const thresholds = { normal: 4, ...th };
+    for (const level of [0.5, 4.9, 5, 5.9, 6, 6.9, 7, 9]) {
+      const pct = gaugePercent(level, th) as number;
+      const status = computeStatus(level, thresholds);
+      const zone = pct < 70 ? "normal" : pct < 80 ? "alert" : pct < 90 ? "warning" : "danger";
+      expect(zone).toBe(status);
+    }
+  });
+
+  it("returns null when the level or a threshold is missing", () => {
+    expect(gaugePercent(null, th)).toBeNull();
+    expect(gaugePercent(5, { ...th, alert: null })).toBeNull();
+    expect(gaugePercent(5, { ...th, warning: null })).toBeNull();
+    expect(gaugePercent(5, { ...th, danger: null })).toBeNull();
+  });
+
+  it("handles a non-positive Waspada threshold without dividing by zero", () => {
+    expect(gaugePercent(-2, { alert: 0, warning: 1, danger: 2 })).toBe(2);
   });
 });
