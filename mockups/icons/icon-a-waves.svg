@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Calon A — "Gelombang": tiga garis ombak + titik amaran -->
+  <rect width="512" height="512" rx="112" fill="#0E3A5D"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round">
+    <path d="M112 190 C 160 150, 208 150, 256 190 S 352 230, 400 190"/>
+    <path d="M112 268 C 160 228, 208 228, 256 268 S 352 308, 400 268"/>
+    <path d="M112 346 C 160 306, 208 306, 256 346 S 352 386, 400 346"/>
+  </g>
+  <circle cx="388" cy="152" r="34" fill="#E8590C"/>
+</svg>

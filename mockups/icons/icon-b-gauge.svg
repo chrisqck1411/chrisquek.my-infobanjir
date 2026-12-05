@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Calon B — "Tolok Air": tiub menegak dengan tanda ambang -->
+  <rect width="512" height="512" rx="112" fill="#0E3A5D"/>
+  <rect x="196" y="96" width="120" height="320" rx="60" fill="none" stroke="#FFFFFF" stroke-width="24"/>
+  <path d="M256 416 v-64 c-40 0 -60 -28 -60 -60 c0 -34 26 -62 60 -62 c34 0 60 28 60 62 l0 124 z" fill="#22B8CF" opacity="0"/>
+  <clipPath id="tube">
+    <rect x="208" y="108" width="96" height="296" rx="48"/>
+  </clipPath>
+  <g clip-path="url(#tube)">
+    <rect x="208" y="300" width="96" height="104" fill="#22B8CF"/>
+    <rect x="208" y="292" width="96" height="12" rx="6" fill="#FFFFFF"/>
+  </g>
+  <g stroke="#22B8CF" stroke-width="14" stroke-linecap="round">
+    <line x1="150" y1="180" x2="188" y2="180"/>
+    <line x1="150" y1="240" x2="188" y2="240"/>
+    <line x1="150" y1="300" x2="188" y2="300"/>
+    <line x1="324" y1="180" x2="362" y2="180"/>
+    <line x1="324" y1="240" x2="362" y2="240"/>
+    <line x1="324" y1="300" x2="362" y2="300"/>
+  </g>
+</svg>

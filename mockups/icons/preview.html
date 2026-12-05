@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calon Ikon PWA — Infobanjir</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Inter", system-ui, sans-serif; background: #f6f8fa; color: #1c2b36; padding: 2rem; }
+  h1 { font-size: 1.3rem; }
+  p.sub { color: #5c6b76; font-size: .85rem; margin: .3rem 0 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+  .card { background: #fff; border: 1px solid #e4e9ee; border-radius: 14px; padding: 1.2rem; text-align: center; }
+  .card h2 { font-size: 1rem; margin-bottom: .2rem; }
+  .card p { font-size: .78rem; color: #5c6b76; margin-bottom: 1rem; min-height: 2.2em; }
+  .big { width: 10rem; height: 10rem; border-radius: 1.6rem; overflow: hidden; margin: 0 auto 1rem; }
+  .big svg { width: 100%; height: 100%; display: block; }
+  .sizes { display: flex; gap: 1rem; align-items: flex-end; justify-content: center; margin-bottom: 1.2rem; }
+  .sizes svg { border-radius: 14%; display: block; }
+  .s48 { width: 48px; height: 48px; }
+  .s72 { width: 72px; height: 72px; }
+  .s96 { width: 96px; height: 96px; }
+  .mask { margin: 0 auto; width: 8rem; height: 8rem; border-radius: 50%; overflow: hidden; position: relative; }
+  .mask svg { width: 100%; height: 100%; display: block; }
+  .mask-note { font-size: .72rem; color: #5c6b76; margin-top: .5rem; }
+</style>
+</head>
+<body>
+
+<h1>Calon Ikon PWA — Infobanjir</h1>
+<p class="sub">Setiap calon ditunjuk pada saiz besar, saiz kecil (48/72/96 px), dan crop bulat (maskable — Android memotong ikon kepada bulatan).</p>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Calon A — Gelombang</h2>
+    <p>Tiga garis ombak putih + titik amaran koral. Paling hampir dengan logo header semasa.</p>
+    <div class="big"><object data="icon-a-waves.svg" type="image/svg+xml"></object></div>
+    <div class="sizes">
+      <object class="s48" data="icon-a-waves.svg" type="image/svg+xml"></object>
+      <object class="s72" data="icon-a-waves.svg" type="image/svg+xml"></object>
+      <object class="s96" data="icon-a-waves.svg" type="image/svg+xml"></object>
+    </div>
+    <div class="mask"><object data="icon-a-waves.svg" type="image/svg+xml"></object></div>
+    <p class="mask-note">Pratonton maskable (bulat)</p>
+  </div>
+
+  <div class="card">
+    <h2>Calon B — Tolok Air</h2>
+    <p>Tiub aras air dengan tanda ambang — maksud "pemantauan aras" serta-merta.</p>
+    <div class="big"><object data="icon-b-gauge.svg" type="image/svg+xml"></object></div>
+    <div class="sizes">
+      <object class="s48" data="icon-b-gauge.svg" type="image/svg+xml"></object>
+      <object class="s72" data="icon-b-gauge.svg" type="image/svg+xml"></object>
+      <object class="s96" data="icon-b-gauge.svg" type="image/svg+xml"></object>
+    </div>
+    <div class="mask"><object data="icon-b-gauge.svg" type="image/svg+xml"></object></div>
+    <p class="mask-note">Pratonton maskable (bulat)</p>
+  </div>
+
+  <div class="card">
+    <h2>Calon C — Setitik Ombak</h2>
+    <p>Titisan air sian + ombak putih + titik aras. Gabungan tema air dan data.</p>
+    <div class="big"><object data="icon-c-droplet.svg" type="image/svg+xml"></object></div>
+    <div class="sizes">
+      <object class="s48" data="icon-c-droplet.svg" type="image/svg+xml"></object>
+      <object class="s72" data="icon-c-droplet.svg" type="image/svg+xml"></object>
+      <object class="s96" data="icon-c-droplet.svg" type="image/svg+xml"></object>
+    </div>
+    <div class="mask"><object data="icon-c-droplet.svg" type="image/svg+xml"></object></div>
+    <p class="mask-note">Pratonton maskable (bulat)</p>
+  </div>
+
+</div>
+
+</body>
+</html>

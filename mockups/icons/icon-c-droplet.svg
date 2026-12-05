@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Calon C — "Setitik Ombak": titisan + gelombang -->
+  <rect width="512" height="512" rx="112" fill="#0E3A5D"/>
+  <path d="M256 96 C 256 96, 172 210, 172 282 a 84 84 0 0 0 168 0 C 340 210, 256 96, 256 96 z"
+        fill="none" stroke="#22B8CF" stroke-width="24"/>
+  <path d="M140 400 C 180 372, 220 372, 260 400 S 340 428, 380 400"
+        fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="256" cy="270" r="22" fill="#E8590C"/>
+</svg>

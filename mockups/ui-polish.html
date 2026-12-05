@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UI Polish Mockup — Infobanjir</title>
+<style>
+  :root, :root[data-theme="light"] {
+    --bg:#f6f8fa; --card:#fff; --line:#e4e9ee; --ink:#1c2b36; --dim:#5c6b76;
+    --blue:#0e3a5d; --accent:#e8590c; --track:#e4e9ee; --fill:#0e3a5d;
+    --st-normal:#2f9e44; --st-alert:#b8860b; --st-warning:#e8590c; --st-danger:#c92a2a; --st-nodata:#868e96;
+    --skel:#e9edf1; --skel-hi:#f7fafc;
+  }
+  :root[data-theme="dark"] {
+    --bg:#0c1622; --card:#13273a; --line:#1d3a57; --ink:#dce7f0; --dim:#7e93a6;
+    --blue:#22b8cf; --accent:#22b8cf; --track:#1d3a57; --fill:#22b8cf;
+    --st-normal:#37b24d; --st-alert:#f5b83d; --st-warning:#ff922b; --st-danger:#ff6b6b; --st-nodata:#5c6a75;
+    --skel:#16304a; --skel-hi:#1d3a57;
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Inter Variable","Inter",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; padding:1.5rem; }
+  .wrap { max-width:70rem; margin:0 auto; }
+  h2 { color:var(--accent); font-size:1.05rem; margin:2.4rem 0 .9rem; }
+  h2:first-of-type { margin-top:1rem; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  @media (max-width:50rem){ .row{ grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem; }
+  .panel h4 { font-size:.85rem; color:var(--dim); margin-bottom:.7rem; font-weight:600; }
+  .toolbar { display:flex; gap:.6rem; margin-bottom:1rem; }
+  .toolbar button { font:inherit; font-weight:700; padding:.5rem 1rem; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  .toolbar button.on { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+  /* badges: before vs after */
+  .badge { display:inline-block; padding:.14rem .6rem; border-radius:999px; font-size:.74rem; font-weight:700; margin:.15rem; }
+  .b-old-danger { background:var(--st-danger); color:#fff; }
+  .b-old-warning { background:var(--st-warning); color:#fff; }
+  .b-old-normal { background:var(--st-normal); color:#fff; }
+  .b-new { background:color-mix(in srgb, var(--st-danger) 14%, var(--card)); color:var(--st-danger); border:1px solid color-mix(in srgb, var(--st-danger) 35%, transparent); }
+  .b-new.warning { background:color-mix(in srgb, var(--st-warning) 14%, var(--card)); color:var(--st-warning); border-color:color-mix(in srgb, var(--st-warning) 35%, transparent); }
+  .b-new.normal { background:color-mix(in srgb, var(--st-normal) 14%, var(--card)); color:var(--st-normal); border-color:color-mix(in srgb, var(--st-normal) 35%, transparent); }
+
+  /* skeleton */
+  .skel-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.9rem 1rem; display:flex; justify-content:space-between; gap:.8rem; }
+  .sk { background:var(--skel); border-radius:6px; position:relative; overflow:hidden; }
+  .sk::after { content:""; position:absolute; inset:0; transform:translateX(-100%);
+    background:linear-gradient(90deg, transparent, var(--skel-hi), transparent); animation:shine 1.4s infinite; }
+  @keyframes shine { to { transform:translateX(100%); } }
+  @media (prefers-reduced-motion: reduce){ .sk::after{ animation:none; } }
+
+  /* focus demo */
+  .focus-demo { padding:.6rem 1rem; border-radius:10px; border:2px solid var(--accent); outline:none; background:var(--card); }
+  .card-link { display:flex; justify-content:space-between; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.9rem 1rem; text-decoration:none; color:inherit; }
+
+  /* tab bar */
+  .phone { width:22rem; border:10px solid #14212b; border-radius:36px; overflow:hidden; background:var(--bg); box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .phone .body { padding:.9rem; min-height:14rem; }
+  .tabbar { display:flex; background:var(--card); border-top:1px solid var(--line); padding:.4rem 0 .6rem; }
+  .tab { flex:1; text-align:center; font-size:.7rem; color:var(--dim); }
+  .tab svg { display:block; margin:0 auto .2rem; width:22px; height:22px; }
+  .tab.on { color:var(--accent); font-weight:700; }
+
+  .meter { height:5px; border-radius:999px; background:var(--track); margin-top:.55rem; overflow:hidden; }
+  .meter i { display:block; height:100%; background:var(--fill); border-radius:999px; }
+  .note { font-size:.78rem; color:var(--dim); margin-top:.6rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="toolbar">
+    <button id="light" class="on">☀️ Tema Cahaya</button>
+    <button id="dark">🌙 Tema Gelap</button>
+  </div>
+
+  <h2>1. Lencana status — sedia ada vs baharu (kontras WCAG)</h2>
+  <div class="row">
+    <div class="panel">
+      <h4>SEDIA ADA — teks putih atas warna (gagal kontras AA)</h4>
+      <span class="badge b-old-danger">BAHAYA</span>
+      <span class="badge b-old-warning">AMARAN</span>
+      <span class="badge b-old-normal">NORMAL</span>
+    </div>
+    <div class="panel">
+      <h4>BAHARU — latar tinja + teks warna gelap (lulus AA)</h4>
+      <span class="badge b-new">BAHAYA</span>
+      <span class="badge b-new warning">AMARAN</span>
+      <span class="badge b-new normal">NORMAL</span>
+    </div>
+  </div>
+
+  <h2>2. Keadaan memuatkan — kad rangka (skeleton)</h2>
+  <div class="row">
+    <div class="skel-card">
+      <div style="flex:1">
+        <div class="sk" style="width:70%; height:.9rem; margin-bottom:.5rem"></div>
+        <div class="sk" style="width:45%; height:.7rem"></div>
+        <div class="meter"><div class="sk" style="height:100%"></div></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sk" style="width:64px; height:1.1rem; margin-bottom:.4rem; border-radius:999px"></div>
+        <div class="sk" style="width:48px; height:1rem; margin-left:auto"></div>
+      </div>
+    </div>
+    <div class="skel-card">
+      <div style="flex:1">
+        <div class="sk" style="width:55%; height:.9rem; margin-bottom:.5rem"></div>
+        <div class="sk" style="width:65%; height:.7rem"></div>
+        <div class="meter"><div class="sk" style="height:100%"></div></div>
+      </div>
+      <div style="text-align:right">
+        <div class="sk" style="width:64px; height:1.1rem; margin-bottom:.4rem; border-radius:999px"></div>
+        <div class="sk" style="width:48px; height:1rem; margin-left:auto"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Kesan kilau berhenti automatik jika pengguna menetapkan "reduced motion".</p>
+
+  <h2>3. Fokus papan kekunci — garis luar jelas</h2>
+  <div class="row">
+    <div class="panel">
+      <h4>Kad stesen dengan fokus (tekan Tab)</h4>
+      <a class="card-link focus-demo" href="#">
+        <div>
+          <b>Sg. Golok di Rantau Panjang</b>
+          <div style="font-size:.78rem;color:var(--dim)">Pasir Mas · Sungai Golok</div>
+        </div>
+        <span class="badge b-new">BAHAYA</span>
+      </a>
+      <p class="note">Setiap elemen boleh klik dapat garis 2px warna aksen semasa navigasi papan kekunci.</p>
+    </div>
+    <div class="panel">
+      <h4>Graf — garis ambang putus-putus</h4>
+      <svg viewBox="0 0 400 170" style="width:100%;height:auto">
+        <line x1="0" y1="40" x2="400" y2="40" stroke="var(--st-warning)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.7"/>
+        <line x1="0" y1="75" x2="400" y2="75" stroke="var(--st-danger)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.7"/>
+        <text x="4" y="36" font-size="10" fill="var(--st-warning)">Amaran 8.00 m</text>
+        <text x="4" y="71" font-size="10" fill="var(--st-danger)">Bahaya 9.00 m</text>
+        <path d="M0,140 C40,138 70,130 110,122 S180,100 220,78 S300,48 400,42"
+              fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="400" cy="42" r="5" fill="var(--accent)"/>
+        <circle cx="400" cy="42" r="10" fill="var(--accent)" opacity="0.3"/>
+      </svg>
+      <p class="note">Ambang Waspada/Amaran/Bahaya sebagai garis putus-putus; titik akhir warna aksen.</p>
+    </div>
+  </div>
+
+  <h2>4. Pilihan navigasi mobil — bar tab bawah (untuk PWA)</h2>
+  <div class="row">
+    <div>
+      <div class="phone">
+        <div class="body">
+          <div style="font-weight:700;margin-bottom:.4rem">Senarai stesen</div>
+          <div style="font-size:.8rem;color:var(--dim)">Kandungan digulir di sini…</div>
+        </div>
+        <div class="tabbar">
+          <div class="tab on">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            Stesen
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            Akaun
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Pilihan A — bar tab bawah</b>: navigasi satu-titis pada mobil, rasa aplikasi asli untuk PWA terpasang.</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="body" style="text-align:center; padding-top:4rem;">
+          <div style="font-weight:700">Header semasa</div>
+          <div style="font-size:.8rem;color:var(--dim);margin-top:.4rem">
+            "Akaun" kekal dalam header atas.<br>Tiada perubahan navigasi.
+          </div>
+        </div>
+      </div>
+      <p class="note"><b>Pilihan B — status quo</b>: kurang rasa aplikasi, tiada ruang skrin tambah.</p>
+    </div>
+  </div>
+
+</div>
+<script>
+  const light = document.getElementById("light"), dark = document.getElementById("dark");
+  const set = (t) => { document.documentElement.dataset.theme = t;
+    light.classList.toggle("on", t === "light"); dark.classList.toggle("on", t === "dark"); };
+  light.onclick = () => set("light"); dark.onclick = () => set("dark");
+</script>
+</body>
+</html>
