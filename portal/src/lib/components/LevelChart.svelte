@@ -49,7 +49,11 @@
       tzDate: (ts) => uPlot.tzDate(new Date(ts * 1000), "Asia/Kuala_Lumpur"),
       cursor: { drag: { x: true, y: false } },
       legend: { show: false },
-      scales: { y: { range: () => [sc.min, sc.max] } },
+      scales: {
+        // A lone reading would otherwise stretch the time axis across months.
+        x: { range: (_u, min, max) => (min === max ? [min - 1800, max + 1800] : [min, max]) },
+        y: { range: () => [sc.min, sc.max] },
+      },
       series: [
         {},
         {
