@@ -50,6 +50,10 @@ Current CSS declares `"Inter"` but never loads it — it silently falls back to
 - **Option B (consistent brand):** self-host Inter Variable via
   `@fontsource-variable/inter` (~40 KB woff2, no external requests,
   GDPR-friendly). Same look on every device.
+  Verified from Fontsource's official SvelteKit guide:
+  `pnpm add @fontsource-variable/inter`, then
+  `import "@fontsource-variable/inter/wght.css";` in
+  `src/routes/+layout.svelte`.
 
 Both keep `font-variant-numeric: tabular-nums` for levels. Recommendation:
 **B** — data app benefits from consistent numerals; one-time 40 KB cost.
