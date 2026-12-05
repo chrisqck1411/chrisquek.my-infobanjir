@@ -66,6 +66,11 @@ create table if not exists notification_log (
   sent_at timestamptz not null default now()
 );
 
+-- Worker (service role) needs full CRUD. New Supabase projects do NOT
+-- auto-grant service_role privileges on SQL-editor-created tables.
+grant all on all tables in schema public to service_role;
+grant usage, update on all sequences in schema public to service_role;
+
 -- Public data: portal is public read-only.
 -- (Worker writes via service key, which bypasses RLS.)
 grant select on stations to anon, authenticated;
