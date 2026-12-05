@@ -1,0 +1,7 @@
+{
+  // Cloudflare Pages: Infobanjir portal (static SPA build).
+  // Deploy from this directory: `wrangler pages deploy --branch production`
+  // or from the repo root: `pnpm deploy:portal`.
+  "name": "infobanjir",
+  "pages_build_output_dir": "build"
+}

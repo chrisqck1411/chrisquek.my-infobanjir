@@ -47,6 +47,9 @@ importers:
       vite:
         specifier: ^6.3.0
         version: 6.4.6(@types/node@22.20.7)
+      wrangler:
+        specifier: ^4.0.0
+        version: 4.171.0(@cloudflare/workers-types@5.20261202.1)(@types/node@22.20.7)(vitest@4.1.12(@types/node@22.20.7)(vite@6.4.6(@types/node@22.20.7)))
 
   worker:
     dependencies:
