@@ -14,11 +14,11 @@
     {/if}
   </div>
   {#if labels}
-    <div class="zones" aria-hidden="true">
-      <span style="left:70%">Waspada</span>
-      <span style="left:80%">Amaran</span>
-      <span style="left:90%">Bahaya</span>
-    </div>
+    <ul class="legend" aria-label="Zon paras air">
+      <li><i style="background:var(--zone-alert)"></i>Waspada</li>
+      <li><i style="background:var(--zone-warning)"></i>Amaran</li>
+      <li><i style="background:var(--zone-danger)"></i>Bahaya</li>
+    </ul>
   {/if}
 </div>
 
@@ -49,16 +49,26 @@
   .sm .marker { top: -0.25rem; width: 0.3rem; height: 1rem; }
   .lg .marker { top: -0.3rem; width: 0.375rem; height: 1.35rem; }
 
-  .zones {
-    position: relative;
-    height: 1.1rem;
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.78rem;
     color: var(--dim);
   }
 
-  .zones span {
-    position: absolute;
-    transform: translateX(-50%);
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 3px;
   }
 </style>
