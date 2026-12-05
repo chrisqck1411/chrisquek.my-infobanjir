@@ -53,3 +53,38 @@ export function attentionNote(
   }
   return null;
 }
+
+/** Hero subtitle for the signed-in "Stesen saya" view. */
+export function mineSubtitle(
+  subscribed: number,
+  total: number,
+  needAttention: number,
+): string {
+  const head = `Anda melanggan ${subscribed} daripada ${total} stesen.`;
+  return needAttention === 0
+    ? `${head} Tiada stesen langganan anda yang perlu diberi perhatian.`
+    : `${head} ${needAttention} stesen perlu diberi perhatian.`;
+}
+
+/**
+ * Notice about stations that need attention but are not subscribed:
+ * `[headline, detail]`, or null when there are none.
+ */
+export function unsubscribedNotice(
+  others: { name: string; status: StationStatus }[],
+): [string, string] | null {
+  if (others.length === 0) return null;
+  if (others.length === 1) {
+    const o = others[0]!;
+    return [
+      `1 stesen lain di Kelantan berstatus ${statusLabelBm[o.status]}`,
+      `${o.name}. Anda tidak melanggannya.`,
+    ];
+  }
+  const shown = others.slice(0, 2).map((o) => o.name).join(", ");
+  const rest = others.length > 2 ? ` dan ${others.length - 2} lagi` : "";
+  return [
+    `${others.length} stesen lain di Kelantan perlu diberi perhatian`,
+    `${shown}${rest}. Anda tidak melanggannya.`,
+  ];
+}

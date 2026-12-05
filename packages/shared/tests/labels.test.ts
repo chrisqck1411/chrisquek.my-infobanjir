@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attentionNote, formatMytShort } from "../src/labels.js";
+import { attentionNote, formatMytShort, mineSubtitle, unsubscribedNotice } from "../src/labels.js";
 
 describe("formatMytShort", () => {
   const now = new Date("2026-12-05T10:30:00Z"); // 18:30 MYT, 5 Dec
@@ -35,5 +35,43 @@ describe("attentionNote", () => {
   it("returns null for normal and no-data stations", () => {
     expect(attentionNote("normal", 1, 9)).toBeNull();
     expect(attentionNote("no_data", null, null)).toBeNull();
+  });
+});
+
+describe("mineSubtitle", () => {
+  it("counts subscribed stations and those needing attention", () => {
+    expect(mineSubtitle(4, 35, 1)).toBe(
+      "Anda melanggan 4 daripada 35 stesen. 1 stesen perlu diberi perhatian.",
+    );
+  });
+
+  it("says so when nothing needs attention", () => {
+    expect(mineSubtitle(4, 35, 0)).toBe(
+      "Anda melanggan 4 daripada 35 stesen. Tiada stesen langganan anda yang perlu diberi perhatian.",
+    );
+  });
+});
+
+describe("unsubscribedNotice", () => {
+  it("returns null when every station needing attention is subscribed", () => {
+    expect(unsubscribedNotice([])).toBeNull();
+  });
+
+  it("names the status and station for a single one", () => {
+    expect(unsubscribedNotice([{ name: "Sg. Golok di Rantau Panjang (F1)", status: "alert" }])).toEqual([
+      "1 stesen lain di Kelantan berstatus Waspada",
+      "Sg. Golok di Rantau Panjang (F1). Anda tidak melanggannya.",
+    ]);
+  });
+
+  it("lists two names and counts the rest", () => {
+    const o = (name: string) => ({ name, status: "warning" as const });
+    expect(unsubscribedNotice([o("A"), o("B")])).toEqual([
+      "2 stesen lain di Kelantan perlu diberi perhatian",
+      "A, B. Anda tidak melanggannya.",
+    ]);
+    expect(unsubscribedNotice([o("A"), o("B"), o("C"), o("D")])![1]).toBe(
+      "A, B dan 2 lagi. Anda tidak melanggannya.",
+    );
   });
 });
