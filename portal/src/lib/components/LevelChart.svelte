@@ -50,8 +50,14 @@
       cursor: { drag: { x: true, y: false } },
       legend: { show: false },
       scales: {
-        // A lone reading would otherwise stretch the time axis across months.
-        x: { range: (_u, min, max) => (min === max ? [min - 1800, max + 1800] : [min, max]) },
+        // uPlot pads a lone x value by about 2.7 years; give it a 1 hour window.
+        x: {
+          range: () => {
+            const first = timestamps[0]!;
+            const last = timestamps[timestamps.length - 1]!;
+            return first === last ? [first - 1800, last + 1800] : [first, last];
+          },
+        },
         y: { range: () => [sc.min, sc.max] },
       },
       series: [
