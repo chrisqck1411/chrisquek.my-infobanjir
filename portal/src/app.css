@@ -230,6 +230,126 @@ header.site {
   color: var(--dim);
 }
 
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--secondary-soft);
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tg-pill.warn {
+  background: var(--tint-alert-bg);
+  color: var(--tint-alert-fg);
+}
+
+.scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.scope {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--secondary-soft);
+}
+
+.scope button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.scope button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 38, 43, 0.12);
+}
+
+.info-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid var(--card-line);
+  background: var(--secondary-soft);
+  color: var(--ink);
+}
+
+.info-banner svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.info-banner p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--card-line);
+  background: var(--tint-alert-bg);
+}
+
+.notice-text {
+  flex: 1 1 22rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.notice-text p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--tint-alert-fg);
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 /* ---------- Status tiles (also the status filter) ---------- */
 
 .tiles {
@@ -447,24 +567,64 @@ header.site {
   overflow: hidden;
 }
 
+.row-item {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.row-item:first-child {
+  border-top: 0;
+}
+
+.row-item:hover {
+  background: var(--secondary-soft);
+}
+
 .row {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 1.25rem;
   min-height: 3rem;
-  padding: 0.9rem 1.4rem;
-  border-top: 1px solid var(--line);
+  padding: 0.9rem 0.5rem 0.9rem 1.4rem;
   text-decoration: none;
   color: var(--ink);
 }
 
-.row:first-child {
-  border-top: 0;
+.bell {
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 1rem 0 0.25rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--live-border);
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
 }
 
-.row:hover {
+.bell:hover {
+  border-color: var(--accent);
+}
+
+.bell.on {
   background: var(--secondary-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bell.on svg {
+  fill: currentColor;
+}
+
+.bell:disabled {
+  opacity: 0.55;
+  cursor: progress;
 }
 
 .row .state {
