@@ -46,7 +46,9 @@ export async function fetchPreviousStatuses(
     { headers: apiHeaders(cfg, " ") },
   );
   if (!res.ok) {
-    throw new Error(`supabase stations GET HTTP ${res.status}`);
+    throw new Error(
+      `supabase stations GET HTTP ${res.status}: ${await res.text()}`,
+    );
   }
   const rows = (await res.json()) as { key: string; status: StationStatus }[];
   return new Map(rows.map((r) => [r.key, r.status]));
