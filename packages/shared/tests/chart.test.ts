@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chartScale, levelChange } from "../src/chart.js";
+import { chartMytLabels, chartScale, levelChange } from "../src/chart.js";
 
 const th = { alert: 7, warning: 8, danger: 9 };
 
@@ -81,5 +81,22 @@ describe("levelChange", () => {
     expect(levelChange([0], [5])).toBeNull();
     expect(levelChange([0, 1], [null, 5])).toBeNull();
     expect(levelChange([], [])).toBeNull();
+  });
+});
+
+describe("chartMytLabels", () => {
+  it("formats 24-hour Malaysia time and adds the date on the first tick", () => {
+    // 2026-12-05 01:00Z = 09:00 MYT
+    const t = Date.UTC(2026, 11, 5, 1, 0) / 1000;
+    expect(chartMytLabels([t, t + 3600])).toEqual(["09:00\n5 Dis", "10:00"]);
+  });
+
+  it("adds the date again when the Malaysia day changes", () => {
+    const t = Date.UTC(2026, 11, 5, 15, 0) / 1000; // 23:00 MYT
+    expect(chartMytLabels([t, t + 3600, t + 7200])).toEqual([
+      "23:00\n5 Dis",
+      "00:00\n6 Dis",
+      "01:00",
+    ]);
   });
 });

@@ -86,11 +86,12 @@
   });
 
   const change = $derived(levelChange(chartTimestamps, chartLevels));
+  // The window is up to 24 h; shorter right after a station starts reporting.
+  const windowHours = $derived(change ? (change.hours >= 23 ? 24 : change.hours) : 24);
   const changeText = $derived.by(() => {
     if (!change) return null;
-    const hours = change.hours >= 23 ? 24 : change.hours;
-    if (Math.abs(change.delta) < 0.005) return `Tiada perubahan sejak ${hours} jam lepas`;
-    return `${change.delta < 0 ? "Turun" : "Naik"} ${Math.abs(change.delta).toFixed(2)} m sejak ${hours} jam lepas`;
+    if (Math.abs(change.delta) < 0.005) return `Tiada perubahan sejak ${windowHours} jam lepas`;
+    return `${change.delta < 0 ? "Turun" : "Naik"} ${Math.abs(change.delta).toFixed(2)} m sejak ${windowHours} jam lepas`;
   });
 
   const ladder = $derived([
@@ -140,9 +141,11 @@
             {station.last_level === null ? "—" : station.last_level.toFixed(2)}<small>m</small>
           </div>
           <div class="meta">
-            {#if changeText}{changeText} · {/if}{station.last_source_ts
-              ? formatMyt(new Date(station.last_source_ts))
-              : "—"}
+            {#if changeText}<div>{changeText}</div>{/if}
+            <div>
+              Kemas kini sumber:
+              {station.last_source_ts ? formatMyt(new Date(station.last_source_ts)) : "—"}
+            </div>
           </div>
         </div>
 
@@ -194,7 +197,7 @@
 
       <section class="detail-card chart-card">
         <div class="section-head">
-          <h2>Aras air · 24 jam lepas</h2>
+          <h2>Aras air · {windowHours} jam lepas</h2>
           <span class="hint">Kawasan berwarna = paras amaran JPS</span>
         </div>
         <LevelChart timestamps={chartTimestamps} levels={chartLevels} {thresholds} />

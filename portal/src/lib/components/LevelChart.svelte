@@ -1,7 +1,7 @@
 <script lang="ts">
   import uPlot from "uplot";
   import "uplot/dist/uPlot.min.css";
-  import { chartScale, statusLabelBm, type ChartThresholds } from "$shared";
+  import { chartMytLabels, chartScale, statusLabelBm, type ChartThresholds } from "$shared";
   import { getTheme } from "$lib/theme.svelte";
 
   let {
@@ -45,7 +45,7 @@
 
     const opts: uPlot.Options = {
       width: container.clientWidth,
-      height: container.clientWidth < 480 ? 240 : 320,
+      height: container.clientWidth < 480 ? 240 : 380,
       tzDate: (ts) => uPlot.tzDate(new Date(ts * 1000), "Asia/Kuala_Lumpur"),
       cursor: { drag: { x: true, y: false } },
       legend: { show: false },
@@ -63,8 +63,10 @@
         {
           font: FONT,
           stroke: dim,
+          size: 50,
           grid: { stroke: grid, width: 1 },
           ticks: { stroke: grid, width: 1 },
+          values: (_u, vals) => chartMytLabels(vals),
         },
         {
           font: FONT,
@@ -149,7 +151,7 @@
     const onResize = () =>
       chart.setSize({
         width: container!.clientWidth,
-        height: container!.clientWidth < 480 ? 240 : 320,
+        height: container!.clientWidth < 480 ? 240 : 380,
       });
     window.addEventListener("resize", onResize);
 

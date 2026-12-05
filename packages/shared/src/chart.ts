@@ -97,3 +97,22 @@ export function levelChange(
     hours: Math.round((timestamps[last]! - timestamps[first]!) / 3600),
   };
 }
+
+const MONTHS_BM = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
+
+/**
+ * X-axis labels in Malaysia time, 24-hour: "09:00", with the date
+ * ("09:00\n5 Dis") on the first tick and whenever the day changes.
+ */
+export function chartMytLabels(unixSeconds: number[]): string[] {
+  const p = (n: number) => String(n).padStart(2, "0");
+  let prevDay = "";
+  return unixSeconds.map((ts) => {
+    const d = new Date((ts + 8 * 3600) * 1000);
+    const day = `${d.getUTCFullYear()}-${d.getUTCMonth()}-${d.getUTCDate()}`;
+    const time = `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+    const label = day === prevDay ? time : `${time}\n${d.getUTCDate()} ${MONTHS_BM[d.getUTCMonth()]}`;
+    prevDay = day;
+    return label;
+  });
+}
