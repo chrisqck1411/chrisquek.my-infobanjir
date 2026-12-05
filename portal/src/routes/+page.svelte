@@ -403,9 +403,4 @@
     {/if}
   {/if}
 
-  <p class="source-note">
-    Sumber data: JPS Malaysia —
-    <a href="https://publicinfobanjir.water.gov.my" target="_blank" rel="noreferrer">
-      Public Infobanjir</a>. Aras dalam meter. Petunjuk: Normal, Waspada, Amaran, Bahaya.
-  </p>
 </main>

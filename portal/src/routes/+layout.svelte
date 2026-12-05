@@ -51,8 +51,15 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>Sumber data: <a href="https://publicinfobanjir.water.gov.my" target="_blank" rel="noreferrer">JPS Malaysia — Public Infobanjir</a></span>
-    <span class="spacer"></span>
-    <a href="/privasi">Notis Privasi</a>
+    <div class="foot-info">
+      <span>
+        Sumber data:
+        <a href="https://publicinfobanjir.water.gov.my" target="_blank" rel="noreferrer">JPS Malaysia — Public Infobanjir</a>
+      </span>
+      <span>Aras dalam meter · Petunjuk: Normal, Waspada, Amaran, Bahaya</span>
+    </div>
+    <nav class="foot-links" aria-label="Pautan kaki">
+      <a href="/privasi">Notis Privasi</a>
+    </nav>
   </div>
 </footer>
